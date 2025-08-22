@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ventanas Amor</title>
+  <style>
+    body {
+      background-color: #1e1e1e;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      margin: 0;
+    }
+    .ventana {
+      width: 300px;
+      background: #ececec;
+      border: 2px solid #888;
+      border-radius: 5px;
+      box-shadow: 4px 4px 10px rgba(0,0,0,0.5);
+      position: absolute;
+    }
+    .barra {
+      background: #0a3d91;
+      color: white;
+      padding: 5px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .contenido {
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+    }
+    .boton {
+      margin: 5px;
+      padding: 5px 15px;
+      background: #d3d3d3;
+      border: 1px solid #666;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+    .boton:hover {
+      background: #c0c0c0;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    function crearVentana(mensaje, botones) {
+      const ventana = document.createElement("div");
+      ventana.className = "ventana";
+      ventana.style.top = (Math.random()*400) + "px";
+      ventana.style.left = (Math.random()*600) + "px";
+
+      let botonesHTML = "";
+      botones.forEach(b => {
+        botonesHTML += `<button class="boton" data-accion="${b.accion}">${b.texto}</button>`;
+      });
+
+      ventana.innerHTML = `
+        <div class="barra">Mensaje</div>
+        <div class="contenido">
+          <p>${mensaje}</p>
+          ${botonesHTML}
+        </div>
+      `;
+
+      ventana.querySelectorAll(".boton").forEach(btn => {
+        btn.addEventListener("click", () => {
+          let accion = btn.getAttribute("data-accion");
+          if (accion === "si") {
+            document.body.appendChild(crearVentana("💕 Más te vale, no me espraba menos de ti", [{texto:"OK",accion:"cerrar"}]));
+          } else if (accion === "no") {
+            document.body.appendChild(crearVentana(" Eres una mentirosa, quiereme un poco", [{texto:"OK",accion:"mentira"}]));
+          } else if (accion === "mentira") {
+            document.body.appendChild(crearVentana("Que pesada estas, ya no te hago cosas chulas", [{texto:"OK",accion:"cerrar"}]));
+          }
+          ventana.remove(); // quita la ventana actual al pulsar
+        });
+      });
+
+      return ventana;
+    }
+
+    // Ventana inicial
+    document.body.appendChild(
+      crearVentana("💖 Hola amor, ¿me quieres?", [
+        {texto:"Sí", accion:"si"},
+        {texto:"No", accion:"no"}
+      ])
+    );
+  </script>
+</body>
+</html>
